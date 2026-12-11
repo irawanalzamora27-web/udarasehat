@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b3b36">
+<title>UdaraSehat — Kenali, Cegah, Bertindak</title>
+<style>
+:root{--deep:#0b3b36;--green:#147d65;--mint:#dff5e9;--lime:#c8f169;--ink:#17332f;--muted:#668079;--paper:#f5faf6;--white:#fff;--orange:#f5a64a;--line:#e2eee6;--shadow:0 12px 32px #0b3b3610}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}
+aside{background:var(--deep);color:#fff;padding:26px 17px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:3px 8px 26px}.brand-icon{width:42px;height:42px;border-radius:14px;background:var(--lime);color:var(--deep);display:grid;place-items:center;font-size:23px}.brand b{font-size:18px;display:block}.brand small{color:#b7d6ca}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:#9dc5b6;padding:12px 10px 7px;font-weight:800}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d7e9e1;text-align:left;padding:11px 12px;border-radius:12px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff18;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--lime)}.nav .ico{width:22px;text-align:center;font-size:17px}
+.side-note{margin:26px 6px 0;padding:15px;border:1px solid #ffffff26;border-radius:15px;color:#c7dfd5;font-size:12px}
+main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1450px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}.eyebrow{color:var(--green);font-size:11px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}.topbar h1{margin:3px 0 0;font-size:clamp(23px,3vw,32px);letter-spacing:-.8px}.pill{background:var(--mint);color:var(--green);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:800}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(120deg,#0b3b36,#167e68);color:#fff;border-radius:25px;padding:clamp(24px,4vw,42px);position:relative;overflow:hidden;min-height:250px;display:flex;align-items:center}.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff22;border-radius:50%;right:-65px;top:-90px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 75px #ffffff08}.hero-content{max-width:590px;position:relative;z-index:1}.hero h2{font-size:clamp(30px,4vw,46px);line-height:1.07;margin:10px 0 14px;letter-spacing:-1.5px}.hero p{color:#d4e9df;max-width:520px}.hero .tag{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:1.3px}.btn{border:0;background:var(--lime);color:var(--deep);font-weight:900;padding:12px 17px;border-radius:12px;margin-top:12px}.btn.secondary{background:var(--mint);color:var(--green)}.btn.dark{background:var(--deep);color:white}.section-head{display:flex;justify-content:space-between;align-items:end;margin:28px 0 14px;gap:12px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:19px;box-shadow:var(--shadow)}.card h3{margin:8px 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}.card-icon{width:42px;height:42px;border-radius:13px;background:var(--mint);display:grid;place-items:center;font-size:21px}.stat{font-size:28px;font-weight:900;color:var(--green);letter-spacing:-1px}.stat small{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0}.wide{grid-column:span 2}
+.content-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);box-shadow:var(--shadow);margin-bottom:15px}.content-card h2{margin:0 0 9px}.content-card h3{margin:18px 0 6px}.content-card p,.content-card li{color:#536d65}.content-card ul{padding-left:21px}.callout{background:#f0f8df;border-left:4px solid #9fc94b;padding:13px 16px;border-radius:10px;color:#415a2c;margin:14px 0}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.cause-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mini{background:#f7fbf8;border:1px solid var(--line);border-radius:14px;padding:15px}.mini b{display:block;margin:5px 0}.mini span{font-size:22px}
+.video-wrap{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#102f2b}.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.audio-panel{background:#eaf7ef;border-radius:16px;padding:17px;margin-top:14px}.audio-panel p{margin:5px 0 10px}.audio-controls{display:flex;gap:9px;flex-wrap:wrap}.audio-controls button{border:0;border-radius:10px;padding:10px 14px;background:var(--deep);color:white;font-weight:800}.audio-controls button.stop{background:#dcebe3;color:var(--deep)}
+.progressbar{height:10px;background:#e8f1eb;border-radius:99px;overflow:hidden}.progressbar span{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .3s}
+.quiz-option{display:block;width:100%;text-align:left;padding:13px 15px;border:1px solid var(--line);background:#fff;border-radius:12px;margin:8px 0;color:var(--ink)}.quiz-option.selected{border-color:var(--green);background:var(--mint)}.feedback{padding:12px;border-radius:12px;margin-top:12px;font-weight:700}.feedback.good{background:#e2f7e8;color:#17613f}.feedback.bad{background:#fff1df;color:#8c5318}
+.checkrow{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.checkrow input{width:18px;height:18px;accent-color:var(--green);margin-top:3px}.checkrow span{flex:1}
+input[type=text],textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:95px;resize:vertical}
+footer{color:#82978f;font-size:12px;margin-top:30px;text-align:center}
+.mobile-menu{display:none;border:0;background:var(--mint);padding:9px 12px;border-radius:10px;color:var(--deep)}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:10;left:-270px;width:255px;transition:left .25s}aside.open{left:0}.mobile-menu{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:17px 14px 90px}.grid,.two,.cause-list{grid-template-columns:1fr}.wide{grid-column:auto}.topbar{margin-bottom:18px}.pill{display:none}.hero{min-height:300px}.section-head{margin-top:22px}.card{padding:16px}}
+</style></head>
+<body>
+<div class="app">
+<aside id="sidebar">
+ <div class="brand"><div class="brand-icon">🍃</div><div><b>UdaraSehat</b><small>Kenali • Cegah • Bertindak</small></div></div>
+ <div class="nav-label">MENU UTAMA</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Beranda</button>
+  <button data-page="profile"><span class="ico">◉</span>Tentang Polusi</button>
+  <button data-page="sources"><span class="ico">🏭</span>Penyebab Polusi</button>
+  <button data-page="impact"><span class="ico">♡</span>Dampak Polusi</button>
+  <button data-page="solutions"><span class="ico">🌱</span>Solusi & Pencegahan</button>
+ </nav>
+ <div class="nav-label">BELAJAR & AKSI</div>
+ <nav class="nav">
+  <button data-page="media"><span class="ico">▶</span>Video & Audio</button>
+  <button data-page="monitor"><span class="ico">◷</span>Pantau Kualitas Udara</button>
+  <button data-page="challenge"><span class="ico">✓</span>Tantangan Harian</button>
+  <button data-page="quiz"><span class="ico">✎</span>Kuis Interaktif</button>
+  <button data-page="progress"><span class="ico">▥</span>Progres Belajar</button>
+  <button data-page="about"><span class="ico">ⓘ</span>Tentang Aplikasi</button>
+ </nav>
+ <div class="side-note">🌍 Udara bersih adalah tanggung jawab bersama. Mulai dari kebiasaan kecil hari ini.</div>
+</aside>
+<main>
+ <div class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">PUSAT EDUKASI LINGKUNGAN</div><h1 id="pageTitle">Beranda</h1></div></div><div class="pill">🌿 Aksi kecil, dampak besar</div></div>
+
+<section class="page active" id="home">
+ <div class="hero"><div class="hero-content"><div class="tag">NAPAS SEHAT, BUMI KUAT</div><h2>Udara bersih dimulai dari kita.</h2><p>Kenali penyebab polusi udara, pahami dampaknya, dan temukan langkah sederhana untuk menjaga kualitas udara di sekitar kita.</p><button class="btn" onclick="go('profile')">Mulai belajar →</button></div></div>
+ <div class="section-head"><div><h2>Jelajahi pembelajaran</h2><p>Pilih bagian yang ingin kamu pelajari.</p></div></div>
+ <div class="grid">
+  <div class="card"><div class="card-icon">📘</div><h3>Kenali polusi udara</h3><p>Pengertian, jenis polutan, dan contoh di sekitar kita.</p></div>
+  <div class="card"><div class="card-icon">🏭</div><h3>Cari tahu penyebabnya</h3><p>Kendaraan, industri, pembakaran, dan sumber lainnya.</p></div>
+  <div class="card"><div class="card-icon">🫁</div><h3>Pahami dampaknya</h3><p>Pengaruh terhadap kesehatan, lingkungan, dan iklim.</p></div>
+  <div class="card"><div class="card-icon">🌳</div><h3>Lakukan solusi</h3><p>Kebiasaan sederhana untuk mengurangi emisi.</p></div>
+  <div class="card"><div class="card-icon">🎧</div><h3>Video & audio</h3><p>Belajar melalui tayangan dan narasi suara.</p></div>
+  <div class="card"><div class="card-icon">🏆</div><h3>Uji pemahaman</h3><p>Kerjakan kuis dan kumpulkan progres belajarmu.</p></div>
+ </div>
+ <div class="section-head"><div><h2>Ringkasan perjalananmu</h2><p>Aktivitas belajar tersimpan di perangkat ini.</p></div></div>
+ <div class="grid"><div class="card"><div class="stat" id="homeTasks">0<small>/5 aksi</small></div><p>Tantangan selesai</p></div><div class="card"><div class="stat" id="homeQuiz">0<small>/5 benar</small></div><p>Jawaban kuis benar</p></div><div class="card"><div class="stat" id="homeProgress">0% </div><p>Progres aktivitas</p></div></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="content-card"><div class="eyebrow">01 • DASAR PENGETAHUAN</div><h2>Apa itu polusi udara?</h2><p>Polusi udara atau pencemaran udara adalah kondisi ketika zat, partikel, atau energi masuk ke udara dalam jumlah yang dapat menurunkan kualitas udara dan membahayakan makhluk hidup maupun lingkungan.</p><div class="callout">Tidak semua polusi terlihat. Beberapa gas dan partikel sangat kecil sehingga tidak dapat dilihat langsung oleh mata.</div><h3>Contoh polutan udara</h3><ul><li><b>PM2.5 dan PM10:</b> partikel halus dari asap, debu, dan proses pembakaran.</li><li><b>Karbon monoksida (CO):</b> gas yang dapat terbentuk dari pembakaran tidak sempurna.</li><li><b>Nitrogen dioksida (NO₂):</b> gas yang banyak berkaitan dengan proses pembakaran bahan bakar.</li><li><b>Sulfur dioksida (SO₂):</b> gas yang dapat dihasilkan dari pembakaran bahan bakar yang mengandung sulfur.</li><li><b>Ozon permukaan (O₃):</b> terbentuk melalui reaksi kimia polutan di bawah sinar matahari.</li></ul></div>
+ <div class="content-card"><h2>Mengapa udara bersih penting?</h2><p>Udara bersih membantu manusia bernapas dengan nyaman, mendukung pertumbuhan tumbuhan, menjaga keseimbangan ekosistem, dan membuat ruang hidup lebih sehat.</p></div>
+</section>
+
+<section class="page" id="sources">
+ <div class="content-card"><div class="eyebrow">02 • SUMBER PENCEMAR</div><h2>Dari mana polusi udara berasal?</h2><p>Polusi dapat berasal dari aktivitas manusia maupun peristiwa alam. Berikut beberapa sumber yang sering dijumpai.</p>
+ <div class="cause-list">
+  <div class="mini"><span>🚗</span><b>Kendaraan bermotor</b><small>Gas buang dari mobil, motor, bus, dan truk.</small></div>
+  <div class="mini"><span>🏭</span><b>Industri & pembangkit</b><small>Asap dan emisi dari proses produksi serta pembakaran bahan bakar.</small></div>
+  <div class="mini"><span>🔥</span><b>Pembakaran sampah</b><small>Asap dan partikel dari pembakaran terbuka.</small></div>
+  <div class="mini"><span>🌳</span><b>Kebakaran hutan/lahan</b><small>Asap yang dapat menyebar hingga wilayah yang jauh.</small></div>
+  <div class="mini"><span>🏗️</span><b>Debu konstruksi</b><small>Debu dari pembangunan, jalan, dan material yang beterbangan.</small></div>
+  <div class="mini"><span>🌋</span><b>Aktivitas alam</b><small>Abu vulkanik dan debu alami dalam kondisi tertentu.</small></div>
+ </div></div>
+ <div class="content-card"><h3>Aktivitas refleksi</h3><p>Sebutkan satu sumber polusi yang pernah kamu lihat di sekitar rumah atau sekolah.</p><textarea id="sourceNote" placeholder="Contoh: asap kendaraan di jalan raya..."></textarea><button class="btn dark" onclick="saveNote()">Simpan catatan</button><span id="noteStatus" style="margin-left:10px;color:#147d65"></span></div>
+</section>
+
+<section class="page" id="impact">
+ <div class="content-card"><div class="eyebrow">03 • AKIBAT PENCEMARAN</div><h2>Dampak polusi udara</h2><div class="two"><div><h3>Terhadap kesehatan</h3><ul><li>Dapat memperburuk asma dan gangguan pernapasan.</li><li>Dapat menyebabkan iritasi mata, hidung, dan tenggorokan.</li><li>Paparan jangka panjang meningkatkan risiko penyakit jantung dan paru-paru.</li><li>Anak-anak, lansia, dan orang dengan kondisi kesehatan tertentu dapat lebih rentan.</li></ul></div><div class="mini"><span>🫁</span><b>Jaga kesehatan pernapasan</b><p>Perhatikan informasi kualitas udara dan ikuti anjuran kesehatan setempat, terutama saat polusi tinggi.</p></div></div><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Terhadap lingkungan</h3><ul><li>Mengurangi jarak pandang ketika kabut asap tebal.</li><li>Beberapa polutan dapat berkontribusi pada hujan asam.</li><li>Ozon permukaan dapat merusak tanaman dan mengganggu ekosistem.</li><li>Gas rumah kaca tertentu berkontribusi terhadap perubahan iklim.</li></ul></div>
+</section>
+
+<section class="page" id="solutions">
+ <div class="content-card"><div class="eyebrow">04 • LANGKAH NYATA</div><h2>Bagaimana cara mengurangi polusi udara?</h2><div class="grid">
+  <div class="card"><div class="card-icon">🚌</div><h3>Gunakan transportasi umum</h3><p>Jika memungkinkan, naik bus, kereta, atau berbagi kendaraan.</p></div>
+  <div class="card"><div class="card-icon">🚶</div><h3>Berjalan atau bersepeda</h3><p>Pilih untuk perjalanan dekat jika kondisi jalan aman.</p></div>
+  <div class="card"><div class="card-icon">🔌</div><h3>Hemat energi</h3><p>Matikan lampu dan perangkat listrik saat tidak digunakan.</p></div>
+  <div class="card"><div class="card-icon">🚯</div><h3>Hindari bakar sampah</h3><p>Pilah dan kelola sampah dengan cara yang tepat.</p></div>
+  <div class="card"><div class="card-icon">🌲</div><h3>Rawat ruang hijau</h3><p>Tanam dan jaga pohon serta tanaman di lingkungan.</p></div>
+  <div class="card"><div class="card-icon">🛠️</div><h3>Rawat kendaraan</h3><p>Servis kendaraan secara berkala agar pembakaran lebih baik.</p></div>
+ </div><div class="callout">Catatan: menanam pohon bermanfaat, tetapi tidak menggantikan pengurangan emisi dari sumber polusi.</div></div>
+</section>
+
+<section class="page" id="media">
+ <div class="content-card"><div class="eyebrow">05 • MEDIA PEMBELAJARAN</div><h2>Tonton video edukasi</h2><p>Video berikut membahas dampak polusi udara terhadap kesehatan. Video memerlukan koneksi internet.</p>
+ <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/pbrpdUiSYMY?rel=0" title="Polusi Udara - Dampaknya terhadap Kesehatan" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+ <p style="font-size:12px;margin-top:9px">Sumber video: Kementerian Kesehatan RI melalui YouTube.</p>
+ <div class="audio-panel"><b>🎧 Dengarkan narasi audio</b><p id="narration">Polusi udara adalah masuknya zat atau partikel berbahaya ke udara. Sumbernya antara lain asap kendaraan, kegiatan industri, pembakaran sampah, dan kebakaran hutan. Polusi udara dapat mengganggu kesehatan serta merusak lingkungan. Kita dapat membantu menguranginya dengan menggunakan transportasi umum, menghemat energi, tidak membakar sampah, dan menjaga ruang hijau.</p><div class="audio-controls"><button onclick="speak()">▶ Putar audio</button><button class="stop" onclick="stopSpeak()">■ Hentikan</button></div><small style="display:block;margin-top:9px;color:#668079">Audio dibacakan menggunakan fitur suara perangkat/browser. Ketersediaan suara bergantung pada perangkat.</small></div>
+ </div>
+</section>
+
+<section class="page" id="monitor">
+ <div class="content-card"><div class="eyebrow">06 • KENALI KONDISI UDARA</div><h2>Pantau kualitas udara</h2><p>Bagian ini memberikan panduan membaca indeks kualitas udara (AQI), bukan pengukuran langsung dari sensor perangkat.</p><div class="grid">
+  <div class="card"><div class="stat" style="color:#18834b">0–50</div><h3>Baik</h3><p>Kualitas udara umumnya memuaskan.</p></div>
+  <div class="card"><div class="stat" style="color:#b5a21c">51–100</div><h3>Sedang</h3><p>Dapat ada risiko ringan bagi sebagian orang yang sangat sensitif.</p></div>
+  <div class="card"><div class="stat" style="color:#d47a20">101–150</div><h3>Tidak sehat bagi kelompok sensitif</h3><p>Kelompok sensitif sebaiknya mengurangi aktivitas berat di luar.</p></div>
+  <div class="card"><div class="stat" style="color:#c94c43">151–200</div><h3>Tidak sehat</h3><p>Masyarakat perlu lebih waspada dan membatasi paparan.</p></div>
+  <div class="card"><div class="stat" style="color:#8b5ab5">201–300</div><h3>Sangat tidak sehat</h3><p>Risiko kesehatan meningkat untuk semua kelompok.</p></div>
+  <div class="card"><div class="stat" style="color:#8b3540">301+</div><h3>Berbahaya</h3><p>Kondisi darurat kesehatan; ikuti arahan otoritas.</p></div>
+ </div><div class="callout">Untuk data terkini, periksa sumber resmi pemantauan kualitas udara di daerahmu. Jangan menganggap angka contoh atau tampilan aplikasi ini sebagai data real-time.</div><p><a href="https://www.iqair.com/air-quality" target="_blank" rel="noopener">Buka informasi kualitas udara IQAir ↗</a> · <a href="https://udara.jakarta.go.id/" target="_blank" rel="noopener">Portal Udara Jakarta ↗</a></p></div>
+</section>
+
+<section class="page" id="challenge">
+ <div class="content-card"><div class="eyebrow">07 • AKSI HARIAN</div><h2>Tantangan 5 aksi udara bersih</h2><p>Centang kegiatan yang sudah kamu lakukan hari ini. Setiap aksi yang dicentang akan tersimpan di perangkat.</p><div id="challengeList">
+  <label class="checkrow"><input type="checkbox" data-task="0"><span><b>Mematikan lampu saat tidak diperlukan</b><br><small>Menghemat penggunaan energi.</small></span></label>
+  <label class="checkrow"><input type="checkbox" data-task="1"><span><b>Tidak membakar sampah</b><br><small>Pilih cara pengelolaan sampah yang aman.</small></span></label>
+  <label class="checkrow"><input type="checkbox" data-task="2"><span><b>Menggunakan transportasi bersama</b><br><small>Jika memungkinkan dan aman.</small></span></label>
+  <label class="checkrow"><input type="checkbox" data-task="3"><span><b>Merawat tanaman di sekitar</b><br><small>Jaga ruang hijau tetap hidup.</small></span></label>
+  <label class="checkrow"><input type="checkbox" data-task="4"><span><b>Mengajak teman peduli udara bersih</b><br><small>Bagikan satu informasi yang benar.</small></span></label>
+ </div><div style="margin-top:20px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Progres tantangan</b><b id="taskCount">0/5</b></div><div class="progressbar"><span id="taskBar"></span></div></div><button class="btn secondary" onclick="resetTasks()">Atur ulang tantangan</button></div>
+</section>
+
+<section class="page" id="quiz">
+ <div class="content-card"><div class="eyebrow">08 • UJI PEMAHAMAN</div><h2>Kuis polusi udara</h2><p>Jawab lima pertanyaan berikut. Pilih satu jawaban lalu tekan periksa.</p><div id="quizArea"></div><div id="quizResult"></div><button class="btn dark" onclick="restartQuiz()">Ulangi kuis</button></div>
+</section>
+
+<section class="page" id="progress">
+ <div class="content-card"><div class="eyebrow">09 • CATATAN BELAJAR</div><h2>Progres belajarmu</h2><p>Semua data dihitung dari aktivitas yang kamu lakukan di aplikasi ini.</p><div class="grid"><div class="card"><div class="stat" id="pTasks">0/5</div><p>Tantangan selesai</p></div><div class="card"><div class="stat" id="pQuiz">0/5</div><p>Skor kuis terakhir</p></div><div class="card"><div class="stat" id="pOverall">0%</div><p>Gabungan aktivitas</p></div></div><div style="margin-top:22px"><b>Progres keseluruhan</b><div class="progressbar" style="margin-top:10px"><span id="overallBar"></span></div></div></div>
+</section>
+
+<section class="page" id="about">
+ <div class="content-card"><div class="eyebrow">10 • TENTANG</div><h2>UdaraSehat</h2><p>UdaraSehat adalah aplikasi pembelajaran interaktif untuk mengenal polusi udara, memahami dampaknya, dan membangun kebiasaan yang lebih ramah lingkungan.</p><h3>Tujuan aplikasi</h3><ul><li>Menambah pengetahuan tentang pencemaran udara.</li><li>Mendorong perilaku yang membantu mengurangi polusi.</li><li>Mengajak pengguna belajar melalui video, audio, kuis, dan tantangan.</li></ul><h3>Catatan penggunaan</h3><p>Aplikasi ini merupakan media edukasi, bukan alat diagnosis kesehatan atau sensor kualitas udara. Konten video memerlukan internet. Progres disimpan secara lokal pada perangkat/browser.</p><p><b>Slogan:</b> Satu langkah kecil untuk udara yang lebih baik.</p></div>
+</section>
+<footer>UdaraSehat • Media edukasi polusi udara • Belajar hari ini, bertindak setiap hari.</footer>
+</main></div>
+<script>
+const titles={home:"Beranda",profile:"Tentang Polusi",sources:"Penyebab Polusi",impact:"Dampak Polusi",solutions:"Solusi & Pencegahan",media:"Video & Audio",monitor:"Pantau Kualitas Udara",challenge:"Tantangan Harian",quiz:"Kuis Interaktif",progress:"Progres Belajar",about:"Tentang Aplikasi"};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id]||'UdaraSehat';document.getElementById('sidebar').classList.remove('open');if(id==='progress'||id==='home')updateStats();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+function speak(){if(!('speechSynthesis'in window)){alert('Fitur audio otomatis tidak didukung browser ini.');return}stopSpeak();let u=new SpeechSynthesisUtterance(document.getElementById('narration').innerText);u.lang='id-ID';u.rate=.92;speechSynthesis.speak(u)}
+function stopSpeak(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function saveNote(){localStorage.setItem('usNote',document.getElementById('sourceNote').value);document.getElementById('noteStatus').textContent='Catatan tersimpan ✓'}
+document.getElementById('sourceNote').value=localStorage.getItem('usNote')||'';
+const checks=[...document.querySelectorAll('[data-task]')];let tasks=JSON.parse(localStorage.getItem('usTasks')||'[false,false,false,false,false]');
+function updateTasks(){checks.forEach((c,i)=>c.checked=!!tasks[i]);let n=tasks.filter(Boolean).length;document.getElementById('taskCount').textContent=n+'/5';document.getElementById('taskBar').style.width=(n/5*100)+'%';updateStats()}
+checks.forEach(c=>c.addEventListener('change',()=>{tasks[+c.dataset.task]=c.checked;localStorage.setItem('usTasks',JSON.stringify(tasks));updateTasks()}));
+function resetTasks(){tasks=[false,false,false,false,false];localStorage.setItem('usTasks',JSON.stringify(tasks));updateTasks()}
+const questions=[
+ {q:'Apa yang dimaksud dengan polusi udara?',a:['Udara yang selalu terasa panas','Masuknya zat atau partikel yang menurunkan kualitas udara','Udara yang bergerak cepat'],c:1,e:'Polusi udara terjadi ketika zat atau partikel mencemari udara dan menurunkan kualitasnya.'},
+ {q:'Salah satu sumber polusi dari kegiatan sehari-hari adalah...',a:['Asap kendaraan bermotor','Air hujan','Cahaya bulan'],c:0,e:'Gas buang kendaraan merupakan salah satu sumber pencemar udara.'},
+ {q:'Partikel halus yang sering dibahas dalam kualitas udara disebut...',a:['PM2.5','H2O','NaCl'],c:0,e:'PM2.5 adalah partikel dengan ukuran sangat kecil yang dapat masuk jauh ke saluran pernapasan.'},
+ {q:'Apa tindakan yang membantu mengurangi emisi kendaraan?',a:['Menggunakan kendaraan sendiri untuk semua perjalanan','Membiarkan mesin menyala saat parkir','Menggunakan transportasi umum bila memungkinkan'],c:2,e:'Transportasi umum dapat mengurangi jumlah kendaraan yang digunakan untuk mengangkut banyak orang.'},
+ {q:'Apakah aplikasi ini mengukur kualitas udara secara langsung?',a:['Ya, memakai sensor ponsel','Tidak, aplikasi ini memberi panduan edukasi','Ya, selalu akurat di semua tempat'],c:1,e:'Bagian pemantauan adalah panduan membaca kategori AQI, bukan sensor real-time.'}
+];
+let answers=Array(questions.length).fill(null),lastScore=+(localStorage.getItem('usScore')||0);
+function renderQuiz(){let area=document.getElementById('quizArea');area.innerHTML='';questions.forEach((q,i)=>{let d=document.createElement('div');d.className='content-card';d.innerHTML=`<b>Pertanyaan ${i+1} dari ${questions.length}</b><h3>${q.q}</h3>`;q.a.forEach((a,j)=>{let b=document.createElement('button');b.className='quiz-option'+(answers[i]===j?' selected':'');b.textContent=String.fromCharCode(65+j)+'. '+a;b.onclick=()=>{answers[i]=j;renderQuiz()};d.appendChild(b)});area.appendChild(d)});let submit=document.createElement('button');submit.className='btn';submit.textContent='Periksa jawaban';submit.onclick=gradeQuiz;area.appendChild(submit)}
+function gradeQuiz(){if(answers.some(a=>a===null)){document.getElementById('quizResult').innerHTML='<div class="feedback bad">Jawab semua pertanyaan terlebih dahulu.</div>';return}let score=questions.filter((q,i)=>q.c===answers[i]).length;lastScore=score;localStorage.setItem('usScore',score);let msg=questions.map((q,i)=>`<p><b>${i+1}. ${q.c===answers[i]?'Benar ✓':'Belum tepat'}</b> — ${q.e}</p>`).join('');document.getElementById('quizResult').innerHTML=`<div class="feedback ${score>=3?'good':'bad'}">Skor kamu: ${score} dari 5</div><div class="content-card">${msg}</div>`;updateStats()}
+function restartQuiz(){answers=Array(questions.length).fill(null);document.getElementById('quizResult').innerHTML='';renderQuiz()}
+function updateStats(){let n=tasks.filter(Boolean).length,overall=Math.round((n/5*50)+(lastScore/5*50));[['homeTasks',n],['pTasks',n+'/5'],['homeQuiz',lastScore],['pQuiz',lastScore+'/5'],['homeProgress',overall+'%'],['pOverall',overall+'%'],['homeQuiz',lastScore]].forEach(([id,v])=>{let el=document.getElementById(id);if(el)el.textContent=v});document.getElementById('overallBar').style.width=overall+'%'}
+updateTasks();renderQuiz();updateStats();
+</script></body></html>
